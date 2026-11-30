@@ -14,6 +14,14 @@
       "tintColor": "#7A5AF8",
       "versions": [
         {
+          "version": "2.1.3",
+          "date": "2026-11-30T14:00:50Z",
+          "size": 78079871,
+          "downloadURL": "https://github.com/cat5edopeHA/stremio-apple-ipas/releases/download/v2.1.3b28/stremio_tvOS.ipa",
+          "localizedDescription": "Stremio v2.1.3b28\n\n- Version: `2.1.3`\n- Build: `28`\n- Release date: `2026-11-24`\n- Minimum OS: iOS `15.0`; tvOS `15.0`\n\nSHA-256\n\n- iOS IPA: `8cae780dbf9e407bd7a0960beba1d601b5ed8d0ea148e4af17544d41772f1e09`\n- tvOS IPA: `3369549a765a64692c1c23eec4cd0317dec391237fd2680f89d0ec780e628a74`\n\nSources\n\n- AltStore source: https://dl.strem.io/apple/altstore/source.json\n- Manifest: https://dl.strem.io/apple/altstore/stremio/2.1.3-28/manifest.json\n- iOS IPA: https://dl.strem.io/apple/2.1.3b28/ios/stremio_iOS.ipa\n- tvOS IPA: https://dl.strem.io/apple/2.1.3b28/tvos/stremio_tvOS.ipa",
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "2.1.2",
           "date": "2026-11-23T14:01:08Z",
           "size": 78014855,
@@ -120,21 +128,6 @@
           "minOSVersion": "17.0",
           "size": 52895055,
           "version": "0.15"
-        }
-      ]
-    },
-    {
-      "name": "Provenance",
-      "bundleIdentifier": "org.provenance-emu.provenance",
-      "developerName": "Provenance-Emu",
-      "versions": [
-        {
-          "version": "3.3.0",
-          "date": "2026-03-14T02:17:44Z",
-          "size": 781548550,
-          "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/3.3.0/Provenance-3.3.0-tvOS.ipa",
-          "localizedDescription": "What's New in 3.3.0\n\nThis is a big one. Four months of work since 3.2.1 covering iCloud sync, a completely revamped tvOS interface, video filters, and a ton of core and stability fixes.\n\n☁️ iCloud / CloudKit Sync\n- ROMs, save states, BIOS files, and artwork now sync across devices via iCloud\n- Real-time download progress indicators when loading cloud save states\n- Auto BIOS sync on game load when available in iCloud\n- ROM metadata syncs alongside files\n- Artwork syncs after library updates\n- CloudKit records management tab in Settings\n- iCloud upsell UI for new users with empty libraries\n-...",
-          "minOSVersion": "17.6"
         }
       ]
     }
