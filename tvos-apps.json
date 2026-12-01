@@ -81,6 +81,14 @@
       "tintColor": "#0891B2",
       "versions": [
         {
+          "version": "3.5.5",
+          "date": "2026-12-01T16:27:37Z",
+          "size": 101096895,
+          "downloadURL": "https://github.com/bobsupra/NuvioTVOS/releases/download/tvos-beta-3.5.5/NuvioTV-3.5.5-unsigned-release.ipa",
+          "localizedDescription": "tvOS Beta 3.5.5\n\n> Install: [NuvioTV-3.5.5-unsigned-release.ipa](https://github.com/bobsupra/NuvioTVOS/releases/download/tvos-beta-3.5.5/NuvioTV-3.5.5-unsigned-release.ipa) requires a compatible tvOS development or sideloading signing workflow before installation.\n\n> New beta alerts: [Manage notifications](https://github.com/bobsupra/NuvioTVOS/subscription) → choose Custom → Releases · [Report a bug or suggest an idea](https://github.com/bobsupra/NuvioTVOS/issues/new/choose)\n\n> Join the community: [NuvioTVOS Discord](https://discord.gg/2YnNr2xmnJ) — chat, get help, report bugs, and share...",
+          "minOSVersion": "18.0"
+        },
+        {
           "version": "3.5.4",
           "date": "2026-11-26T20:10:55Z",
           "size": 100390637,
@@ -128,21 +136,6 @@
           "minOSVersion": "17.0",
           "size": 52895055,
           "version": "0.15"
-        }
-      ]
-    },
-    {
-      "name": "Provenance",
-      "bundleIdentifier": "org.provenance-emu.provenance",
-      "developerName": "Provenance-Emu",
-      "versions": [
-        {
-          "version": "3.3.0",
-          "date": "2026-03-14T02:17:44Z",
-          "size": 781548550,
-          "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/3.3.0/Provenance-3.3.0-tvOS.ipa",
-          "localizedDescription": "What's New in 3.3.0\n\nThis is a big one. Four months of work since 3.2.1 covering iCloud sync, a completely revamped tvOS interface, video filters, and a ton of core and stability fixes.\n\n☁️ iCloud / CloudKit Sync\n- ROMs, save states, BIOS files, and artwork now sync across devices via iCloud\n- Real-time download progress indicators when loading cloud save states\n- Auto BIOS sync on game load when available in iCloud\n- ROM metadata syncs alongside files\n- Artwork syncs after library updates\n- CloudKit records management tab in Settings\n- iCloud upsell UI for new users with empty libraries\n-...",
-          "minOSVersion": "17.6"
         }
       ]
     }
