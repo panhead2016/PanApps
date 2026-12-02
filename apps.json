@@ -488,6 +488,25 @@
           "version": "0.1.2"
         }
       ]
+    },
+    {
+      "bundleIdentifier": "app.stremioorigin.ios",
+      "developerName": "simussu",
+      "iconURL": "https://raw.githubusercontent.com/panhead2016/PanApps/main/Icons/stremio-origin.png",
+      "localizedDescription": "A native app for Stremio addons, written in C, for iPhone and iPad. You bring your own Stremio account and your own addons: the app ships empty and plays only the stream links your addons return. Home, Discover, Library and Search sync with your Stremio account, with profiles, downloads to watch offline, styled subtitles, Trakt support and the best stream picked in one press. Independent and unofficial - not affiliated with Stremio. The IPA links straight to the official stremio-origin/ios GitHub release, and this repo tracks new releases automatically.",
+      "name": "Stremio Origin",
+      "subtitle": "A native app for Stremio addons",
+      "tintColor": "#6D28D9",
+      "versions": [
+        {
+          "date": "2026-12-02T00:44:35Z",
+          "downloadURL": "https://github.com/stremio-origin/ios/releases/download/v1.2.2/stremio-origin-ios-1.2.2.ipa",
+          "localizedDescription": "Version 1.2.2 (build 10202).\n\nStability fixes: crashes on iPhone and iPad, in the device reports, in text wrapping and in network connections. Sign-in also works sideways.",
+          "minOSVersion": "15.0",
+          "size": 32596138,
+          "version": "1.2.2"
+        }
+      ]
     }
   ],
   "description": "Personal repo for FlareStore. Apps I keep for myself, no more downloading and unzipping on the phone.",
