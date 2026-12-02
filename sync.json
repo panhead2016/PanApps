@@ -120,6 +120,12 @@
    "includePrereleases": true,
    "name": "Halo: CE",
    "repo": "NicholasDominici/halo-ce-ios"
+  },
+  {
+   "assetContains": "stremio-origin-ios",
+   "bundleIdentifier": "app.stremioorigin.ios",
+   "name": "Stremio Origin",
+   "repo": "stremio-origin/ios"
   }
  ]
 }
