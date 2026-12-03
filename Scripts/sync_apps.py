@@ -21,6 +21,7 @@ import json
 import os
 import plistlib
 import re
+import urllib.error
 import urllib.parse
 import urllib.request
 import zipfile
@@ -179,6 +180,156 @@ def latest_release(repo, watch_entry):
         releases = gh_get_json(f"{API}/repos/{repo}/releases?per_page=1")
         return releases[0] if releases else None
     return gh_get_json(f"{API}/repos/{repo}/releases/latest")
+
+
+def url_status(url):
+    """HEAD-check a download URL. True = live, False = confirmed 404,
+    None = could not tell (transient error - never repair on a guess)."""
+    req = urllib.request.Request(
+        url, headers={"User-Agent": USER_AGENT}, method="HEAD"
+    )
+    try:
+        with urllib.request.urlopen(req) as resp:
+            return True if resp.status == 200 else None
+    except urllib.error.HTTPError as err:
+        return False if err.code == 404 else None
+    except Exception:
+        return None
+
+
+def all_releases(repo):
+    """Fetch up to 30 recent releases (any kind) for a repo."""
+    try:
+        data = gh_get_json(f"{API}/repos/{repo}/releases?per_page=30")
+    except Exception as err:
+        print(f"  could not list releases for repair scan: {err}")
+        return []
+    return data if isinstance(data, list) else []
+
+
+def repair_broken_link(source, watch_entry):
+    """Repair a watched app whose top download link has gone 404.
+
+    Some upstreams (notably mrdrvt99/YouProEXTRA) delete and re-upload
+    releases under new tags without bumping the app version, so the
+    version-only check in sync_one says "already current" while the
+    link in the source is dead. This pass HEAD-checks the top entry's
+    URL; on a confirmed 404 it scans all recent releases of the repo
+    for a matching asset whose IPA still carries the same version and,
+    if found, swaps URL/size/date/notes in place. Dead older version
+    entries are pruned (a 404 link is useless in the source). If no
+    same-version replacement exists, the break is reported so it does
+    not stay silent.
+
+    Returns (changed, update_or_None).
+    """
+    if watch_entry.get("directIpa"):
+        return False, None
+    repo = watch_entry.get("repo")
+    if not repo:
+        return False, None
+    app = find_app(source, watch_entry)
+    if app is None or not app.get("versions"):
+        return False, None
+
+    changed = False
+    update = None
+    top = app["versions"][0]
+    top_url = top.get("downloadURL")
+    if not top_url:
+        return False, None
+
+    status = url_status(top_url)
+    if status is not False:
+        # Top link is live (or unverifiable) - still prune any older
+        # entries that are confirmed dead, quietly fixing the source.
+        kept = [top]
+        for entry in app["versions"][1:]:
+            old_url = entry.get("downloadURL")
+            if old_url and url_status(old_url) is False:
+                print(
+                    f"  pruned dead old version {entry.get('version')} "
+                    f"for {app['name']}"
+                )
+                changed = True
+            else:
+                kept.append(entry)
+        if changed:
+            app["versions"] = kept
+        return changed, None
+
+    print(f"  BROKEN LINK for {app['name']} {top.get('version')}: {top_url}")
+    current_version = top.get("version")
+    replacement = None
+    for release in all_releases(repo):
+        assets = [
+            a for a in release.get("assets", []) if a["name"].lower().endswith(".ipa")
+        ]
+        if not assets:
+            continue
+        asset = pick_asset(assets, watch_entry)
+        if asset is None:
+            continue
+        candidate_url = asset["browser_download_url"]
+        if candidate_url == top_url:
+            continue
+        try:
+            info = read_ipa_info(candidate_url)
+        except Exception as err:
+            print(f"  repair candidate unreadable ({asset['name']}): {err}")
+            continue
+        cand_version = info.get("CFBundleShortVersionString")
+        if cand_version != current_version:
+            continue
+        replacement = (release, asset, info)
+        break
+
+    if replacement is None:
+        return False, {
+            "name": app["name"],
+            "from": current_version,
+            "to": current_version,
+            "url": top_url,
+            "broken": True,
+        }
+
+    release, asset, info = replacement
+    top["downloadURL"] = asset["browser_download_url"]
+    top["size"] = asset["size"]
+    if release.get("published_at"):
+        top["date"] = release["published_at"]
+    notes = clean_notes(release.get("body"))
+    if notes:
+        top["localizedDescription"] = notes
+    min_os = info.get("MinimumOSVersion")
+    if min_os:
+        top["minOSVersion"] = min_os
+    print(
+        f"  repaired {app['name']} {current_version}: "
+        f"{top_url} -> {asset['browser_download_url']}"
+    )
+
+    # Prune other entries that are confirmed dead.
+    kept = [top]
+    for entry in app["versions"][1:]:
+        old_url = entry.get("downloadURL")
+        if old_url and url_status(old_url) is False:
+            print(
+                f"  pruned dead old version {entry.get('version')} "
+                f"for {app['name']}"
+            )
+        else:
+            kept.append(entry)
+    app["versions"] = kept
+
+    return True, {
+        "name": app["name"],
+        "from": current_version,
+        "to": current_version,
+        "url": asset["browser_download_url"],
+        "repair": True,
+        "old_url": top_url,
+    }
 
 
 def sync_one(source, watch_entry):
@@ -343,6 +494,14 @@ def sync_pair(source_name, watch_name):
             one_changed, update = sync_direct(source, watch_entry)
         else:
             one_changed, update = sync_one(source, watch_entry)
+            # Same-version link repair: an upstream can move a file
+            # without bumping the version, which sync_one cannot see.
+            repair_changed, repair_update = repair_broken_link(
+                source, watch_entry
+            )
+            one_changed = one_changed or repair_changed
+            if repair_update:
+                updates.append(repair_update)
         changed = changed or one_changed
         if update:
             updates.append(update)
@@ -369,7 +528,17 @@ def main():
     if updates:
         lines = ["A new version was added to your FlareStore repo:", ""]
         for update in updates:
-            if update["from"]:
+            if update.get("broken"):
+                lines.append(
+                    f"- **{update['name']}** {update['to']} download link "
+                    f"is BROKEN (404) and no replacement was found upstream"
+                )
+            elif update.get("repair"):
+                lines.append(
+                    f"- **{update['name']}** {update['to']} link repaired "
+                    f"(upstream moved the file; version unchanged)"
+                )
+            elif update["from"]:
                 lines.append(
                     f"- **{update['name']}** {update['to']} is ready "
                     f"(was {update['from']})"
