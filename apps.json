@@ -304,6 +304,14 @@
       "tintColor": "#9146FF",
       "versions": [
         {
+          "version": "32.3",
+          "date": "2026-12-03T17:04:08Z",
+          "size": 198525933,
+          "downloadURL": "https://github.com/gunnerkidBT/TwitchAdBlock/releases/download/v32.3-0.1.30/tv.twitch-32.3-TwitchAdBlock-0.1.30.ipa",
+          "localizedDescription": "What's New\n\nUpdated for Twitch 32.3.\n\nOpen Twitch links in TwitchMods. A Safari extension now comes with the app: tapping a twitch.tv channel, video or clip link in Safari opens it in TwitchMods. If you tap Cancel, an Open banner stays at the top of the page, in place of Safari's \"download Twitch\" banner. Turn it on in Settings → Apps → Safari → Extensions → Open in TwitchMods, and allow it on twitch.tv. Add ?web=1 to a link to stay in Safari. Not in the no-plugins IPA or the jailbreak packages.\n\nBigger, sharper emotes on the info card. Tapping a 7TV, BTTV or FFZ emote now shows it at full...",
+          "minOSVersion": "16.4"
+        },
+        {
           "version": "32.2",
           "date": "2026-11-24T14:15:14Z",
           "size": 196594777,
