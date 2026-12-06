@@ -81,6 +81,14 @@
       "tintColor": "#0891B2",
       "versions": [
         {
+          "version": "3.5.6",
+          "date": "2026-12-06T18:41:52Z",
+          "size": 105849969,
+          "downloadURL": "https://github.com/bobsupra/NuvioTVOS/releases/download/tvos-beta-3.5.6/NuvioTV-3.5.6-unsigned-release.ipa",
+          "localizedDescription": "tvOS Beta 3.5.6\n\n> Install: [NuvioTV-3.5.6-unsigned-release.ipa](https://github.com/bobsupra/NuvioTVOS/releases/download/tvos-beta-3.5.6/NuvioTV-3.5.6-unsigned-release.ipa) requires a compatible tvOS development or sideloading signing workflow before installation.\n\n> New beta alerts: [Manage notifications](https://github.com/bobsupra/NuvioTVOS/subscription) → choose Custom → Releases · [Report a bug or suggest an idea](https://github.com/bobsupra/NuvioTVOS/issues/new/choose)\n\n> Join the community: [NuvioTVOS Discord](https://discord.gg/2YnNr2xmnJ) — chat, get help, report bugs, and share...",
+          "minOSVersion": "18.0"
+        },
+        {
           "version": "3.5.5",
           "date": "2026-12-01T16:27:37Z",
           "size": 101096895,
@@ -122,6 +130,14 @@
       "subtitle": "tvOS media player with Nuvio sync",
       "tintColor": "#0F766E",
       "versions": [
+        {
+          "version": "0.18",
+          "date": "2026-12-06T01:55:16Z",
+          "size": 53056722,
+          "downloadURL": "https://github.com/prehakanson-art/OrivioTVAppleTV/releases/download/v0.18/OrivioTV-V0.18.Sideload.ipa",
+          "localizedDescription": "Orivio TV v0.18\n\nSideload both files the usual way: Sideload.ipa installs alongside an existing Orivio with its own data, Sideloadly.ipa updates an existing sideloaded install in place.\n\nWhat's new\n\n🎞️ Big 4K movies no longer stutter.\n- To make room on the TV, the app deletes parts of the movie you've already watched. On large 4K remuxes, each cleanup froze the stream for 4–10 seconds, and the picture paused even with minutes of movie already downloaded. Cleanup now runs in small steps off to the side, so playback isn't interrupted.\n- The app now reads the next piece of the movie from storage...",
+          "minOSVersion": "17.0"
+        },
         {
           "version": "0.17",
           "date": "2026-11-21T22:51:44Z",
