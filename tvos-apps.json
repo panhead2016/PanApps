@@ -81,6 +81,14 @@
       "tintColor": "#0891B2",
       "versions": [
         {
+          "version": "3.5.7",
+          "date": "2026-12-08T19:39:21Z",
+          "size": 115544912,
+          "downloadURL": "https://github.com/bobsupra/NuvioTVOS/releases/download/tvos-beta-3.5.7/NuvioTV-3.5.7-unsigned-release.ipa",
+          "localizedDescription": "tvOS Beta 3.5.7\n\n> Install: [NuvioTV-3.5.7-unsigned-release.ipa](https://github.com/bobsupra/NuvioTVOS/releases/download/tvos-beta-3.5.7/NuvioTV-3.5.7-unsigned-release.ipa) requires a compatible tvOS development or sideloading signing workflow before installation.\n\n> New beta alerts: [Manage notifications](https://github.com/bobsupra/NuvioTVOS/subscription) → choose Custom → Releases · [Report a bug or suggest an idea](https://github.com/bobsupra/NuvioTVOS/issues/new/choose)\n\n> Join the community: [NuvioTVOS Discord](https://discord.gg/2YnNr2xmnJ) — chat, get help, report bugs, and share...",
+          "minOSVersion": "18.0"
+        },
+        {
           "version": "3.5.6",
           "date": "2026-12-06T18:41:52Z",
           "size": 105849969,
