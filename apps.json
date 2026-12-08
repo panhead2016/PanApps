@@ -304,6 +304,14 @@
       "tintColor": "#9146FF",
       "versions": [
         {
+          "version": "32.4",
+          "date": "2026-12-08T14:14:48Z",
+          "size": 200006925,
+          "downloadURL": "https://github.com/gunnerkidBT/TwitchAdBlock/releases/download/v32.4-0.1.32/tv.twitch-32.4-TwitchAdBlock-0.1.32.ipa",
+          "localizedDescription": "What's New\n\nTwitch 32.4. Built for the latest Twitch version.\n\nTapping the top of chat works again. With Hide Channel Bar on, the messages that moved up into the bar's old space couldn't be tapped (usernames, emotes), most noticeable with several other Declutter options on.\n\nSend Logs button. Settings → Send Logs collects what TwitchMods logged since you opened the app into one file you can attach to a bug report. Proxy logins, tokens and chat messages are left out. Needs iOS 15 or later. The file also includes your previous session, so it still helps if you closed the app after the problem...",
+          "minOSVersion": "16.4"
+        },
+        {
           "version": "32.3",
           "date": "2026-12-03T17:04:08Z",
           "size": 198525933,
