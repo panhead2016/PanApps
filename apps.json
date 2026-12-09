@@ -130,6 +130,14 @@
       "tintColor": "#0284C7",
       "versions": [
         {
+          "version": "2.10.0",
+          "date": "2026-12-09T05:49:34Z",
+          "size": 14207944,
+          "downloadURL": "https://github.com/claration/feather/releases/download/v2.10.1/Feather.ipa",
+          "localizedDescription": "Thank you for all your feedback and contributions!\n\n> [!TIP]\n> For `idevice` configuration, you can use [Impactor](https://github.com/claration/Impactor?tab=readme-ov-file#pairing-file) for easily retrieving a pairing file for installing!\n\nWhat's Changed\n* Added app update checker inside of library.\n* Added option to merge entitlements inside of signing options.\n* Added option to force disable Liquid Glass in signing options by @ssalggnikool  in #678\n* Added Korean localization by @seomin0610 in #674\n* Added an alert before initiating a download via URL scheme.\n* Added minimum iOS information...",
+          "minOSVersion": "16.0"
+        },
+        {
           "date": "2026-07-05T02:11:53Z",
           "downloadURL": "https://github.com/khcrysalis/Feather/releases/download/v2.9.0/Feather.ipa",
           "minOSVersion": "16.0",
