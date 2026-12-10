@@ -293,6 +293,14 @@
       "tintColor": "#3B86F7",
       "versions": [
         {
+          "version": "3.3.0",
+          "date": "2026-12-10T01:26:49Z",
+          "size": 17353262,
+          "downloadURL": "https://github.com/StikDebug/StikDebug/releases/download/3.3.0/StikDebug-3.3.0.ipa",
+          "localizedDescription": "- Migrate off LocalDevVPN\n- Location simulation and route screen overhaul.\n- LiVe AcTiViTiEs! Try a new route simulation then leave the app! (Doesn't work in LC) This was really fun to make lol.\n\nFull Changelog: https://github.com/StikDebug/StikDebug/compare/3.2.2...3.3.0",
+          "minOSVersion": "17.4"
+        },
+        {
           "date": "2026-11-08T22:05:57Z",
           "downloadURL": "https://github.com/StikDebug/StikDebug/releases/download/3.2.2/StikDebug-3.2.2.ipa",
           "localizedDescription": "3.2.2: fixes for the Utsuro, Henge and MeloCafe JIT scripts.",
