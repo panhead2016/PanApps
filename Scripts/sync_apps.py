@@ -176,10 +176,19 @@ def latest_release(repo, watch_entry):
     the newest release of any kind - for projects whose current builds
     are published only as prereleases.
     """
-    if watch_entry.get("includePrereleases"):
-        releases = gh_get_json(f"{API}/repos/{repo}/releases?per_page=1")
-        return releases[0] if releases else None
-    return gh_get_json(f"{API}/repos/{repo}/releases/latest")
+    try:
+        if watch_entry.get("includePrereleases"):
+            releases = gh_get_json(f"{API}/repos/{repo}/releases?per_page=1")
+            return releases[0] if releases else None
+        return gh_get_json(f"{API}/repos/{repo}/releases/latest")
+    except urllib.error.HTTPError as err:
+        if err.code == 404:
+            # Archived upstream, or every release deleted (cranci1/Sora,
+            # Dec 2026): there is no latest release to track. Skip this
+            # app instead of crashing the whole sync.
+            print("  no latest release upstream (404); skipped")
+            return None
+        raise
 
 
 def url_status(url):
@@ -490,18 +499,25 @@ def sync_pair(source_name, watch_name):
     changed = False
     updates = []
     for watch_entry in watch:
-        if watch_entry.get("directIpa"):
-            one_changed, update = sync_direct(source, watch_entry)
-        else:
-            one_changed, update = sync_one(source, watch_entry)
-            # Same-version link repair: an upstream can move a file
-            # without bumping the version, which sync_one cannot see.
-            repair_changed, repair_update = repair_broken_link(
-                source, watch_entry
-            )
-            one_changed = one_changed or repair_changed
-            if repair_update:
-                updates.append(repair_update)
+        try:
+            if watch_entry.get("directIpa"):
+                one_changed, update = sync_direct(source, watch_entry)
+            else:
+                one_changed, update = sync_one(source, watch_entry)
+                # Same-version link repair: an upstream can move a file
+                # without bumping the version, which sync_one cannot see.
+                repair_changed, repair_update = repair_broken_link(
+                    source, watch_entry
+                )
+                one_changed = one_changed or repair_changed
+                if repair_update:
+                    updates.append(repair_update)
+        except Exception as err:
+            # One dead or misbehaving upstream must never stop the rest
+            # of the shelf (or the tvOS pair) from being checked.
+            name = watch_entry.get("repo") or watch_entry.get("name") or "?"
+            print(f"{name}: sync failed ({err}); continuing")
+            continue
         changed = changed or one_changed
         if update:
             updates.append(update)
