@@ -29,6 +29,14 @@
       "tintColor": "#7A5AF8",
       "versions": [
         {
+          "version": "2.1.4",
+          "date": "2026-12-14T14:00:25Z",
+          "size": 88270094,
+          "downloadURL": "https://github.com/cat5edopeHA/stremio-apple-ipas/releases/download/v2.1.4b29/stremio_iOS.ipa",
+          "localizedDescription": "Stremio v2.1.4b29\n\n- Version: `2.1.4`\n- Build: `29`\n- Release date: `2026-12-09`\n- Minimum OS: iOS `15.0`; tvOS `15.0`\n\nSHA-256\n\n- iOS IPA: `9112e942a4ab493586941fd6e3b5a642655e2fd762b01101b09b902cec18251c`\n- tvOS IPA: `5fd0bebcc9d150456b6907d3b540b1bb8fb92eee27980637ef216ae6276094ea`\n\nSources\n\n- AltStore source: https://dl.strem.io/apple/altstore/source.json\n- Manifest: https://dl.strem.io/apple/altstore/stremio/2.1.4-29/manifest.json\n- iOS IPA: https://dl.strem.io/apple/2.1.4b29/ios/stremio_iOS.ipa\n- tvOS IPA: https://dl.strem.io/apple/2.1.4b29/tvos/stremio_tvOS.ipa",
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "2.1.3",
           "date": "2026-11-30T14:00:50Z",
           "size": 88297123,
