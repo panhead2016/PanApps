@@ -341,6 +341,89 @@ def repair_broken_link(source, watch_entry):
     }
 
 
+def matching_asset(release, watch_entry):
+    """The .ipa asset in a release that a watch entry tracks, or None."""
+    assets = [
+        a for a in release.get("assets", []) if a["name"].lower().endswith(".ipa")
+    ]
+    if not assets:
+        return None
+    return pick_asset(assets, watch_entry)
+
+
+def _version_parts(value):
+    """Leading numeric version as a tuple, or None if not comparable.
+
+    Handles the versions these sources actually carry ("21.49.5",
+    "v2.1.4b29", "0.6.10-beta"); suffixes after the numeric part are
+    ignored, so equal numeric versions are never called a downgrade.
+    """
+    if value is None:
+        return None
+    match = re.match(r"^[vV]?(\d+(?:\.\d+)*)", str(value).strip())
+    if not match:
+        return None
+    return tuple(int(part) for part in match.group(1).split("."))
+
+
+def compare_versions(candidate, current):
+    """-1/0/1 for candidate vs current, or None if not comparable."""
+    a = _version_parts(candidate)
+    b = _version_parts(current)
+    if a is None or b is None:
+        return None
+    width = max(len(a), len(b))
+    a += (0,) * (width - len(a))
+    b += (0,) * (width - len(b))
+    return (a > b) - (a < b)
+
+
+def is_downgrade(candidate, current):
+    return compare_versions(candidate, current) == -1
+
+
+def version_hint(release, asset):
+    """Dotted version suggested by an asset name or tag, or None.
+
+    Only a filter to avoid downloading every IPA in a repo (for
+    example YouTubePlus_21.49.5_6.0.1.ipa); the IPA's own Info.plist
+    version is always what gets verified before anything is used.
+    """
+    for text in (asset.get("name", ""), release.get("tag_name", "")):
+        match = re.search(r"(?<!\d)(\d+\.\d+(?:\.\d+)*)(?!\d)", text)
+        if match:
+            return match.group(1)
+    return None
+
+
+def newer_recent_release(repo, watch_entry, current, exclude_url):
+    """Newest recent release of this app verified newer than current.
+
+    Used when the release first selected turns out to be older than
+    what the source already has: a repo-wide "latest" pointer (or the
+    first matching release in a multi-app repo) can point at an older
+    build, so scan the repo's recent releases for this app itself
+    instead of trusting that pointer. Returns
+    (release, asset, info, version) or None.
+    """
+    for candidate in all_releases(repo):
+        asset = matching_asset(candidate, watch_entry)
+        if asset is None or asset["browser_download_url"] == exclude_url:
+            continue
+        hint = version_hint(candidate, asset)
+        if hint is None or compare_versions(hint, current) != 1:
+            continue
+        try:
+            info = read_ipa_info(asset["browser_download_url"])
+        except Exception as err:
+            print(f"  newer candidate unreadable ({asset['name']}): {err}")
+            continue
+        version = info.get("CFBundleShortVersionString") or hint
+        if compare_versions(version, current) == 1:
+            return candidate, asset, info, version
+    return None
+
+
 def sync_one(source, watch_entry):
     repo = watch_entry["repo"]
     print(f"{repo}:")
@@ -383,6 +466,26 @@ def sync_one(source, watch_entry):
             if app is not None and fix_icon_url(app):
                 changed = True
             return changed, None
+        if current is not None and is_downgrade(version, current):
+            # Never prepend a downgrade. The selected release is older
+            # than the source (for example a multi-app repo whose
+            # "latest" matching build is an older upload), so scan the
+            # repo's recent releases for a verified newer build of
+            # this app and keep the current entry if there is none.
+            print(
+                f"  selected {version} is older than current {current}; "
+                "scanning recent releases"
+            )
+            replacement = newer_recent_release(
+                repo, watch_entry, current, asset["browser_download_url"]
+            )
+            if replacement is None:
+                print(f"  no newer build found; keeping {current}")
+                if app is not None and fix_icon_url(app):
+                    changed = True
+                return changed, None
+            release, asset, info, version = replacement
+            print(f"  using newer release {release['tag_name']} ({version})")
         if app is None:
             app = {
                 "name": info.get("CFBundleDisplayName")
@@ -446,6 +549,13 @@ def sync_direct(source, watch_entry):
 
     if current == version:
         print(f"  already at {version}")
+        if app is not None and fix_icon_url(app):
+            return True, None
+        return False, None
+
+    if current is not None and is_downgrade(version, current):
+        # A direct "latest" link can also roll back; never prepend it.
+        print(f"  direct link has {version}, older than current {current}; keeping current")
         if app is not None and fix_icon_url(app):
             return True, None
         return False, None
