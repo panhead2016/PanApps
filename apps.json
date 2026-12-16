@@ -164,6 +164,14 @@
       "tintColor": "#EA580C",
       "versions": [
         {
+          "version": "2.1.0",
+          "date": "2026-12-16T01:25:41Z",
+          "size": 332268919,
+          "downloadURL": "https://github.com/Manic-EMU/ManicEMU/releases/download/v2.1.0/ManicEMU.v2.1.0.SideloadJIT.WithWatchOS.ipa",
+          "localizedDescription": "- Added PS2 support\n  · RetroAchievements\n  · Advanced core settings\n  · Online Cheat Codes, resolution, and Save States\n- Added PSV support\n  · JIT support\n  · Advanced core settings\n  · Online Cheat Codes, patches, mods, and trophies\n- Integrated the PokeDaisy core\n  · A creative, powerful core with a built-in game companion\n  · GB, GBC, GBA, and NDS\n  · Dual-screen skins for GB, GBC, and GBA\n  · NDS adds a \"Game Companion\" settings option to switch what's shown on the secondary screen\n- Added watchOS support\n  · GB, GBA, GBC, NES, FDS, SNES, SG-1000, GG, MS, MD, and NGP/NGPC\n  · Game Save...",
+          "minOSVersion": "15.0"
+        },
+        {
           "date": "2026-11-02T08:03:58Z",
           "downloadURL": "https://github.com/Manic-EMU/ManicEMU/releases/download/v2.0.2/ManicEMU.v2.0.2.SideloadJIT.ipa",
           "localizedDescription": "Improved 3DS performance, Azahar core and Home Menu improvements, Wii pointer fixes, and more.",
@@ -300,6 +308,14 @@
       "subtitle": "On-device JIT enabler and device toolbox",
       "tintColor": "#3B86F7",
       "versions": [
+        {
+          "version": "3.4.0",
+          "date": "2026-12-16T06:07:23Z",
+          "size": 17399661,
+          "downloadURL": "https://github.com/StikDebug/StikDebug/releases/download/3.4.0/StikDebug-3.4.0.ipa",
+          "localizedDescription": "* Yet another loopback VPN migration\n* Proper Apple TV support\n* Misc fixes, including #507\n\nWhat's Changed\n* feat: add Swipterm to supported apps by @nekohasekai in https://github.com/StikDebug/StikDebug/pull/505\n\nNew Contributors\n* @nekohasekai made their first contribution in https://github.com/StikDebug/StikDebug/pull/505\n\nFull Changelog: https://github.com/StikDebug/StikDebug/compare/3.3.0...3.4.0",
+          "minOSVersion": "17.4"
+        },
         {
           "version": "3.3.0",
           "date": "2026-12-10T01:26:49Z",
