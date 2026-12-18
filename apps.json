@@ -86,6 +86,14 @@
       "tintColor": "#4F46E5",
       "versions": [
         {
+          "version": "0.6",
+          "date": "2026-12-18T10:36:14Z",
+          "size": 17891615,
+          "downloadURL": "https://github.com/DjangoCustard225/Vesper/releases/download/v0.6/Vesper.ipa",
+          "localizedDescription": "- iPad support, including landscape.\n- AirPlay and external display support.\n- fanart.tv is now the primary source for posters.\n- New setup flow.\n- Export and import your library, add-ons and API keys from Settings → Data.\n- Trakt and Simkl now show \"Sign in again\" when your login is no longer valid, and sign-in is more reliable.\n- Try again in the player now resumes where playback stopped.\n- Folder sync has been removed. Use Export Backup and Import Backup instead.\n- Updated playback engine and decoders.\n- Various UI refinements and reliability improvements.",
+          "minOSVersion": "27.0"
+        },
+        {
           "version": "0.5.4",
           "date": "2026-11-22T14:38:06Z",
           "size": 15884030,
@@ -343,6 +351,14 @@
       "subtitle": "Twitch with ads blocked",
       "tintColor": "#9146FF",
       "versions": [
+        {
+          "version": "32.5",
+          "date": "2026-12-18T18:03:18Z",
+          "size": 200766430,
+          "downloadURL": "https://github.com/gunnerkidBT/TwitchAdBlock/releases/download/v32.5-0.1.37/tv.twitch-32.5-TwitchAdBlock-0.1.37.ipa",
+          "localizedDescription": "What's New\n\n7TV Name Paints setting shows up. In 0.1.36 the setting was missing from Chat settings, so paints couldn't be turned on. It's now in Chat → Emotes.\n\n7TV, BTTV and FFZ emotes in chat history. The messages already in chat when you open it showed emote names as plain words. They now show as emotes, including wide and combined ones.\n\nDownloads\n\n| File | Description |\n|------|-------------|\n| `tv.twitch-32.5-TwitchAdBlock-0.1.37.ipa` | Sideload IPA (AltStore / SideStore / Feather), includes the Safari extension |\n| `tv.twitch-32.5-TwitchAdBlock-0.1.37-no-plugins.ipa` | Sideload IPA...",
+          "minOSVersion": "16.4"
+        },
         {
           "version": "32.4",
           "date": "2026-12-08T14:14:48Z",
