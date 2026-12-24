@@ -10,6 +10,14 @@
       "tintColor": "#722F37",
       "versions": [
         {
+          "version": "0.3.4",
+          "date": "2026-12-24T16:41:45Z",
+          "size": 426374210,
+          "downloadURL": "https://github.com/willfaust/Madeira/releases/download/v0.3.4/Madeira-0.3.4.ipa",
+          "localizedDescription": "New since 0.3.3\n- When a game fails the same way twice, Madeira tries the fix it knows for that at the next start, and keeps it only if it helped. Each game has its own switch: \"Fix this game automatically\"\n- 32-bit programs made with .NET 6 or newer no longer stop at start over a missing language data file\n- Settings changed on a game's page are kept when Madeira is swiped away or a download ends\n- Controllers: buttons no longer reach the page behind an open window or question, and a steady rumble no longer stops after 30 seconds\n- Touch and keyboard: two controls on one key no longer let go...",
+          "minOSVersion": "18.0"
+        },
+        {
           "date": "2026-11-04T03:29:04Z",
           "downloadURL": "https://github.com/willfaust/Madeira/releases/download/v0.2.0/Madeira-0.2.0.ipa",
           "localizedDescription": "Adds a GOG section (sign in, library, downloads, Galaxy achievements and stats), an EA app section (library and downloads), and itch.io support. Epic Games downloads and cloud saves now work together. New store tabs when more than one store is enabled.",
@@ -225,6 +233,13 @@
       "subtitle": "Movies & TV streaming",
       "tintColor": "#E11D48",
       "versions": [
+        {
+          "version": "26.1224.20",
+          "date": "2026-12-24T12:44:41Z",
+          "size": 42115122,
+          "downloadURL": "https://images.chuaxin.com/app/ios_ipa/MovieBoxPro_26.1224.20.ipa",
+          "minOSVersion": "15.0"
+        },
         {
           "date": "2026-11-02T06:28:31Z",
           "downloadURL": "https://images.chuaxin.com/app/ios_ipa/MovieBoxPro_16.5.ipa",
