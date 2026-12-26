@@ -10,6 +10,14 @@
       "tintColor": "#722F37",
       "versions": [
         {
+          "version": "0.3.13",
+          "date": "2026-12-26T06:40:43Z",
+          "size": 435385145,
+          "downloadURL": "https://github.com/willfaust/Madeira/releases/download/v0.3.13/Madeira-0.3.13.ipa",
+          "localizedDescription": "New since 0.3.6 (0.3.7 to 0.3.12 were test builds: everything in them is here)\n\nThe app\n- A new look for the Library and the game page, with wide art and the game's own pictures. Settings > Appearance > New Library look turns it off\n- A controller now works on the starting screen and in the in-game menu\n- Mods: picking a file once is enough\n- JIT setup explains the free WireGuard app when LocalDevVPN is not installed, because LocalDevVPN left the App Store. It needs SideStore 0.7.0 or newer and Wi-Fi. If you already have LocalDevVPN, keep it: nothing changes for you\n- Touch: with Pointer mode...",
+          "minOSVersion": "18.0"
+        },
+        {
           "version": "0.3.6",
           "date": "2026-12-24T23:35:44Z",
           "size": 426678915,
