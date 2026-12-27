@@ -10,6 +10,14 @@
       "tintColor": "#722F37",
       "versions": [
         {
+          "version": "0.3.23",
+          "date": "2026-12-27T03:29:03Z",
+          "size": 446446934,
+          "downloadURL": "https://github.com/willfaust/Madeira/releases/download/v0.3.23/Madeira-0.3.23.ipa",
+          "localizedDescription": "New since 0.3.19 (0.3.20 to 0.3.22 were test builds: everything in them is here)\n\n<!-- news: Runtime downloads that carry on after a stall, message boxes that take taps, and fixes for Halo MCC and Fallout 76. -->\n\nThe app\n- Downloads in Settings > Runtimes try again and go on where they stopped, instead of ending with \"The request timed out\"\n- A Steam download now says why it doesn't come from a PC on your network, and Madeira finds some PCs it used to miss\n- When Steam refuses to start a game, the start screen says so and tells you what to do, instead of \"Steam is installing content\"\n-...",
+          "minOSVersion": "18.0"
+        },
+        {
           "version": "0.3.13",
           "date": "2026-12-26T06:40:43Z",
           "size": 435385145,
@@ -449,6 +457,14 @@
       "subtitle": "Android apps and PS4 games on your iPhone.",
       "tintColor": "#5865F2",
       "versions": [
+        {
+          "version": "3.5",
+          "date": "2026-12-27T05:00:57Z",
+          "size": 316417852,
+          "downloadURL": "https://github.com/Leviidev/Husk/releases/download/3.5/Husk.ipa",
+          "localizedDescription": "What's new?\n\n3.5 gets built-in JIT working on iOS 27, starts Ren'Py games, and adds an experimental Android 17 you can download inside Husk. The Library also gets folders and hidden apps, and a lot of crashes and memory problems are fixed.\n\nBuilt-in JIT on iOS 27\n- Husk's built-in JIT works on iOS 27, without a second app\n- Husk keeps the JIT provider you picked when it starts Java apps\n\nAndroid 17 (experimental)\n- A full Android 17, running on the Kernarium runtime. Download its disk image in Settings -> Android 17\n- The older emulated Android is still there\n- Husk is a bigger download...",
+          "minOSVersion": "15.5"
+        },
         {
           "date": "2026-11-05T03:33:53Z",
           "downloadURL": "https://github.com/Leviidev/Husk/releases/download/3.4/Husk.ipa",
