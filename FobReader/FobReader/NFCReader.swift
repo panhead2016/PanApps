@@ -176,7 +176,7 @@ extension NFCReader: NFCTagReaderSessionDelegate {
                 r.family = "FeliCa"
                 r.identifierHex = self.hex(t.currentIDm)
                 r.identifierReversedHex = self.hexReversed(t.currentIDm)
-                r.felicaSystemCodes = t.currentSystemCode.map { self.hex($0) }.joined(separator: ", ")
+                r.felicaSystemCodes = self.hex(t.currentSystemCode)
             @unknown default:
                 r.technology = "Unknown tag type"
                 r.family = "Unknown"
