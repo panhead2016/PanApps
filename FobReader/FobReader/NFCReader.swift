@@ -60,7 +60,7 @@ final class NFCReader: NSObject, ObservableObject {
             status = "NFC tag reading is not available on this device."
             return
         }
-        session = NFCTagReaderSession(pollingOption: [.iso14443, .iso15693, .felica], delegate: self, queue: nil)
+        session = NFCTagReaderSession(pollingOption: [.iso14443, .iso15693, .iso18092], delegate: self, queue: nil)
         session?.alertMessage = "Hold your work fob flat against the top-back of the iPhone."
         session?.begin()
         status = "Scanning… hold the fob still for 2–3 seconds."
@@ -163,7 +163,7 @@ extension NFCReader: NFCTagReaderSessionDelegate {
                 r.identifierHex = self.hex(t.identifier)
                 r.identifierReversedHex = self.hexReversed(t.identifier)
                 r.initialSelectedAID = t.initialSelectedAID
-                r.historicalBytesHex = self.hex(t.historicalBytes)
+                r.historicalBytesHex = self.hex(t.historicalBytes ?? Data())
                 r.applicationPropertyHex = self.hex(t.applicationProperty)
             case .iso15693(let t):
                 r.technology = "ISO 15693"
