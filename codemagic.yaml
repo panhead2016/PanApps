@@ -1,0 +1,23 @@
+workflows:
+  fobreader-unsigned:
+    name: FobReader Unsigned IPA
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    environment:
+      xcode: latest
+    scripts:
+      - name: Build unsigned app
+        script: |
+          xcodebuild -project FobReader/FobReader.xcodeproj -scheme FobReader -configuration Release \
+            -derivedDataPath "$CM_BUILD_DIR/DerivedData" \
+            -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - name: Package unsigned IPA
+        script: |
+          APP=$(find "$CM_BUILD_DIR/DerivedData/Build/Products/Release-iphoneos" -maxdepth 1 -name "*.app" | head -1)
+          test -n "$APP"
+          mkdir -p Payload && cp -R "$APP" Payload/
+          zip -qr "$CM_BUILD_DIR/FobReader-unsigned.ipa" Payload
+    artifacts:
+      - ../FobReader-unsigned.ipa
+      - FobReader-unsigned.ipa
