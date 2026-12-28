@@ -10,6 +10,14 @@
       "tintColor": "#722F37",
       "versions": [
         {
+          "version": "0.3.30",
+          "date": "2026-12-28T04:27:03Z",
+          "size": 447767867,
+          "downloadURL": "https://github.com/willfaust/Madeira/releases/download/v0.3.30/Madeira-0.3.30.ipa",
+          "localizedDescription": "<!-- news: Madeira 0.3.30 is out, with a new Report button, rumble on the iPhone, an up-to-date JIT helper and fixes for many games. -->\nWhat's new\n- Report button: Get Help is now Report. Say what happened in a sentence or two and send it with your log. If a setting is known to help, one tap adds it and Madeira tries it on your next start.\n- Rumble: when your controller can't rumble, the iPhone does it. The first time a controller connects, Madeira gives one short buzz and asks if you felt it. You'll find it under Settings > Pointer and touch.\n- Settings that worked: auto run again uses...",
+          "minOSVersion": "18.0"
+        },
+        {
           "version": "0.3.23",
           "date": "2026-12-27T03:29:03Z",
           "size": 446446934,
@@ -457,6 +465,14 @@
       "subtitle": "Android apps and PS4 games on your iPhone.",
       "tintColor": "#5865F2",
       "versions": [
+        {
+          "version": "3.5.1",
+          "date": "2026-12-27T22:20:24Z",
+          "size": 316418382,
+          "downloadURL": "https://github.com/Leviidev/Husk/releases/download/3.5.1/Husk.ipa",
+          "localizedDescription": "What's new?\n\n3.5.1 fixes the in-app file importer on iOS 27. Picking files never called back when the sheet listed files and folders together, so APKs and other files chosen that way never arrived.\n\nFile importer on iOS 27\n- The in-app picker finishes when you pick files from a sheet that also lists folders\n- Importing APKs and other files through that picker works again on iOS 27\n\nKnown Issues\n- Android 17 can't share a session with JIT. If JIT is on or still turning on, Husk asks you to close it. Open it again and Android 17 starts by itself, without JIT\n- Android 17 can hit a GPU fault...",
+          "minOSVersion": "15.5"
+        },
         {
           "version": "3.5",
           "date": "2026-12-27T05:00:57Z",
