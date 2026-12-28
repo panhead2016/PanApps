@@ -164,7 +164,6 @@ extension NFCReader: NFCTagReaderSessionDelegate {
                 r.identifierReversedHex = self.hexReversed(t.identifier)
                 r.initialSelectedAID = t.initialSelectedAID
                 r.historicalBytesHex = self.hex(t.historicalBytes ?? Data())
-                r.applicationPropertyHex = self.hex(t.applicationProperty)
             case .iso15693(let t):
                 r.technology = "ISO 15693"
                 r.family = "ISO 15693 tag"
