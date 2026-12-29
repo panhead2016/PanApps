@@ -226,11 +226,11 @@ extension GoveeController: CBCentralManagerDelegate {
                         willRestoreState dict: [String: Any]) {
         // iOS relaunched us for a Bluetooth event: re-adopt any peripheral
         // the system was tracking and keep its delegate wired to us.
-        if let peripherals = dict[CBStateRestorationOptionPeripheralsKey] as? [CBPeripheral],
+        if let peripherals = dict[CBCentralManagerRestoredStatePeripheralsKey] as? [CBPeripheral],
            let first = peripherals.first {
             first.delegate = self
             target = first
-            if first.state == .connected {
+            if first.state == CBPeripheralState.connected {
                 first.discoverServices([GoveeFrames.serviceUUID])
             }
         }
