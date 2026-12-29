@@ -642,6 +642,42 @@
           "version": "1.2.2"
         }
       ]
+    },
+    {
+      "bundleIdentifier": "com.panhead2016.pinballtycoon",
+      "developerName": "panhead2016",
+      "localizedDescription": "An 8-bit incremental (idle/clicker) game. Start with one beat-up pinball machine in the corner, tap it for coins, and build a neon arcade empire: 10 machines to buy, Flipper Power and Machine Tune-Up upgrades that double your tap value and all machine income, and a Rebirth system that banks Stars — every banked Star is a permanent +10% to income and tap value. Your machines keep earning at half speed while you're away, up to 8 hours, and progress auto-saves on the device. My own game; the unsigned IPA is hosted right here in this repo, so sign it with FlareStore or Feather to install.",
+      "name": "Pinball Arcade Tycoon",
+      "subtitle": "8-bit idle pinball empire",
+      "tintColor": "#1F6FEB",
+      "versions": [
+        {
+          "date": "2026-12-29T19:58:54Z",
+          "downloadURL": "https://raw.githubusercontent.com/panhead2016/PanApps/main/ipas/PinballTycoon.ipa",
+          "localizedDescription": "First release — the full game: 10 machines from the Rusty Rookie (15 coins) to the Chrome Champion, 6 tiers each of Flipper Power and Machine Tune-Up, Rebirth with Stars, and offline earnings. Built by GitHub Actions from the PinballTycoon source in this repo.",
+          "minOSVersion": "17.0",
+          "size": 128596,
+          "version": "1.0"
+        }
+      ]
+    },
+    {
+      "bundleIdentifier": "com.panhead2016.ignition",
+      "developerName": "panhead2016",
+      "localizedDescription": "A tiny app that turns my Govee H6119 car interior lights on with my saved colour and brightness every time the car starts — because the kit itself won't reliably restore its state after the ignition cuts its power. Point a Shortcuts automation at it (When CarPlay connects, Open Ignition) and, the moment it reaches the foreground, it finds the kit over Bluetooth and sends power on, then colour, then brightness. The phone dictates the state every start; the kit's own memory is never trusted. My own app; the unsigned IPA is hosted right here in this repo, so sign it with FlareStore or Feather to install.",
+      "name": "Ignition",
+      "subtitle": "Govee car lights, on at every start",
+      "tintColor": "#D98E32",
+      "versions": [
+        {
+          "date": "2026-12-29T19:58:54Z",
+          "downloadURL": "https://raw.githubusercontent.com/panhead2016/PanApps/main/ipas/Ignition.ipa",
+          "localizedDescription": "First release. Pick a colour and brightness once and Ignition replays them to the H6119 kit at every start: a footwell-glow preview that mirrors the colour live, a swatch grid plus custom colour picker, a brightness slider, a Send now bench-test button, and a setup page with the Shortcuts steps. Built by GitHub Actions from the CarLights source in this repo.",
+          "minOSVersion": "17.0",
+          "size": 103255,
+          "version": "1.0"
+        }
+      ]
     }
   ],
   "description": "Personal repo for FlareStore. Apps I keep for myself, no more downloading and unzipping on the phone.",
