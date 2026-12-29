@@ -10,6 +10,14 @@
       "tintColor": "#722F37",
       "versions": [
         {
+          "version": "0.3.31",
+          "date": "2026-12-29T06:30:48Z",
+          "size": 447796869,
+          "downloadURL": "https://github.com/willfaust/Madeira/releases/download/v0.3.31/Madeira-0.3.31.ipa",
+          "localizedDescription": "<!-- news: Madeira 0.3.31 is out, with fixes for sound crashes in Resident Evil 4 (2005) and Saints Row 2, LEGO City Undercover's start, and more. -->\nFixes\n- Resident Evil 4 (2005) and Saints Row 2: the crash after a few minutes, when the game asked about a sound that had already ended, should be gone.\n- LEGO City Undercover: the start crash should be gone. The repair added earlier never got to run; now it does.\n- Forza Horizon 4 from Steam: it gets the Windows file it stopped without at the start.\n- Wizard101 and Half-Life 2: Update: a 32-bit program with an old built-in browser should no...",
+          "minOSVersion": "18.0"
+        },
+        {
           "version": "0.3.30",
           "date": "2026-12-28T04:27:03Z",
           "size": 447767867,
