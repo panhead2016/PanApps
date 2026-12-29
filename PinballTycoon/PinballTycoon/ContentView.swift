@@ -353,6 +353,18 @@ struct RebirthView: View {
     @EnvironmentObject var game: GameState
     @State private var showConfirm = false
 
+    /// Pre-computed so the stat lines in the body stay trivial for the
+    /// type-checker (the inline arithmetic versions timed it out).
+    private var currentBonusPercent: Int {
+        Int((game.starMultiplier - 1) * 100)
+    }
+
+    private var bonusAfterRebirthPercent: Int {
+        let totalStars = game.stars + game.starsAvailable
+        let multiplier = 1 + 0.1 * Double(totalStars)
+        return Int((multiplier - 1) * 100)
+    }
+
     var body: some View {
         ZStack {
             Theme.navy.ignoresSafeArea()
@@ -376,8 +388,8 @@ struct RebirthView: View {
 
                             statLine("STARS BANKED", "\(game.stars)")
                             statLine("READY TO BANK", "\(game.starsAvailable)")
-                            statLine("CURRENT BONUS", "+\(Int((game.starMultiplier - 1) * 100))%")
-                            statLine("BONUS AFTER REBIRTH", "+\(Int((1 + 0.1 * Double(game.stars + game.starsAvailable) - 1) * 100))%")
+                            statLine("CURRENT BONUS", "+\(currentBonusPercent)%")
+                            statLine("BONUS AFTER REBIRTH", "+\(bonusAfterRebirthPercent)%")
 
                             PixelButton(
                                 title: "REBIRTH FOR \(game.starsAvailable) STARS",
