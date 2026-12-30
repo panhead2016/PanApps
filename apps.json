@@ -134,6 +134,14 @@
       "tintColor": "#4F46E5",
       "versions": [
         {
+          "version": "0.8",
+          "date": "2026-12-30T16:24:39Z",
+          "size": 18578313,
+          "downloadURL": "https://github.com/DjangoCustard225/Vesper/releases/download/v0.8/Vesper.ipa",
+          "localizedDescription": "New\n- Info, cast and related titles in the player.\n- A Next Episode button near the end of an episode.\n- Remember Release Group picks the same release group for the next episode.\n- Streaming Cache lets you choose how much of a video loads ahead. It clears when you stop watching.\n- Downloads can keep going when your iPhone or iPad is locked.\n\nImproved\n- Scrolling is much smoother throughout the app.\n- Title, genre, cast and Downloads pages have a cleaner design.\n- Layouts make better use of the iPad screen.\n- Opening and closing videos, and moving between episodes, is smoother.\n- Resuming...",
+          "minOSVersion": "27.0"
+        },
+        {
           "version": "0.7",
           "date": "2026-12-23T15:46:44Z",
           "size": 18092871,
@@ -274,6 +282,13 @@
       "tintColor": "#E11D48",
       "versions": [
         {
+          "version": "26.1230.20",
+          "date": "2026-12-30T13:04:48Z",
+          "size": 40635310,
+          "downloadURL": "https://images.chuaxin.com/app/ios_ipa/MovieBoxPro_26.1230.20.ipa",
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "26.1224.20",
           "date": "2026-12-24T12:44:41Z",
           "size": 42115122,
@@ -298,6 +313,14 @@
       "subtitle": "A free, open-source media app for your phone, your desktop, and the TV you already own.",
       "tintColor": "#1E88E5",
       "versions": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-30T13:34:24Z",
+          "size": 101770669,
+          "downloadURL": "https://github.com/luqmanfadlli/NuvioMobile-Enhanced/releases/download/1.1.0/nuvio-1.1.0-enhanced-release.ipa",
+          "localizedDescription": "Nuvio Enhanced 1.1.0\n\nThe second stable release. It brings together everything from 13 betas since 1.0.0, plus the latest changes from upstream Nuvio Mobile. Thank you to everyone who tested, reported bugs and contributed.\n\nWhat's new\n\n- SportsHub: live scores, stats, standings and replays from over 100 competitions, with sources from your sports addons and playlists in one place.\n- Smart Streams: sort and filter results from all addons in one list, and play the best match for your device with one tap.\n- Smart Downloads: download whole seasons, fetch the next episode automatically and clean...",
+          "minOSVersion": "16.1"
+        },
         {
           "version": "1.0.0",
           "date": "2026-11-16T06:50:50Z",
