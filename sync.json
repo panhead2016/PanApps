@@ -121,6 +121,12 @@
    "bundleIdentifier": "app.stremioorigin.ios",
    "name": "Stremio Origin",
    "repo": "stremio-origin/ios"
+  },
+  {
+   "assetContains": "nightjar-ios",
+   "bundleIdentifier": "io.github.ramazankara.nightjar.ios",
+   "name": "Nightjar",
+   "repo": "RamazanKara/nightjar"
   }
  ]
 }
