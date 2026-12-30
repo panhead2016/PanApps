@@ -678,6 +678,25 @@
           "version": "1.0"
         }
       ]
+    },
+    {
+      "bundleIdentifier": "io.github.ramazankara.nightjar.ios",
+      "developerName": "Ramazan Kara",
+      "iconURL": "https://raw.githubusercontent.com/RamazanKara/nightjar/v8.2.1/protocol/desktop/packaging/icons/ios/1024.png",
+      "localizedDescription": "Stream your PC games and your desktop to your iPhone or iPad. Nightjar is the companion client for the Rubylight host, and also works with Sunshine, Apollo, Vibepollo and other Moonlight-compatible hosts: it asks the PC for a screen shaped like the device you're playing on, so games arrive at your phone's own resolution and refresh rate instead of a mirrored desktop. Pairs with Rubylight by scanning a QR code. The IPA links straight to the official RamazanKara/nightjar GitHub release, and this repo tracks new releases automatically.",
+      "name": "Nightjar",
+      "subtitle": "Stream PC games to your phone",
+      "tintColor": "#4B3F72",
+      "versions": [
+        {
+          "version": "8.2.1",
+          "date": "2026-12-30T00:00:00Z",
+          "size": 34680642,
+          "downloadURL": "https://github.com/RamazanKara/nightjar/releases/download/v8.2.1/nightjar-ios-8.2.1-arm64.ipa",
+          "localizedDescription": "Nightjar 8.2.1, the current stable release. Pairs with a Rubylight PC by QR code; start with Desktop or a game at 1080p60 without HDR to check picture, sound and controls, then go up.",
+          "minOSVersion": "16.0"
+        }
+      ]
     }
   ],
   "description": "Personal repo for FlareStore. Apps I keep for myself, no more downloading and unzipping on the phone.",
