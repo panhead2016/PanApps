@@ -712,6 +712,14 @@
       "tintColor": "#4B3F72",
       "versions": [
         {
+          "version": "8.3.0",
+          "date": "2026-12-30T23:51:44Z",
+          "size": 37087327,
+          "downloadURL": "https://github.com/RamazanKara/nightjar/releases/download/v8.3.0/nightjar-ios-8.3.0-arm64.ipa",
+          "localizedDescription": "Nightjar 8.3.0 checks your connection while you choose a game, so Auto can start with a bitrate that fits, and it can wear five new looks. You also choose what’s on the first page of the Control Center, put the on-screen controls below the picture, and get four extra buttons on the outer screen of a foldable. Update Rubylight on the PC too: it now also runs on a Mac.\n\nThank you!\n\nThanks to NickMagic25 (@NickMagic25), who made the help for Steam Controller access on the Mac ([#441](https://github.com/RamazanKara/Rubylight/pull/441)) and reported what happens after an update...",
+          "minOSVersion": "16.0"
+        },
+        {
           "version": "8.2.1",
           "date": "2026-12-30T00:00:00Z",
           "size": 34680642,
