@@ -236,6 +236,14 @@
       "tintColor": "#EA580C",
       "versions": [
         {
+          "version": "2.1.1",
+          "date": "2027-01-01T04:44:58Z",
+          "size": 361705607,
+          "downloadURL": "https://github.com/Manic-EMU/ManicEMU/releases/download/v2.1.1/ManicEMU.v2.1.1.SideloadJIT.WithWatchOS.ipa",
+          "localizedDescription": "New MeloCafe core: Wii U on iPhone, iPad, Apple TV\n- WUA, WUD, WUX, WUHB, RPX\n- Faster interpreter: instruction fusion, caching, multithreading\n- Auto mode uses 3 threads for Disney Infinity 3.0, LEGO Dimensions, and Skylanders Giants\n- New Wii U skins: dual screen in portrait, single in landscape; swap screens and resize the GamePad\n- GamePad touch, motion, external controllers, local multiplayer for up to 8\n- JIT, multicore emulation, async shaders, dynamic memory\n- Community patches match each game to cut crashes, glitches, instability\n- Per-game settings: resolution, filters, language...",
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "2.1.0",
           "date": "2026-12-16T01:25:41Z",
           "size": 332268919,
@@ -711,6 +719,14 @@
       "subtitle": "Stream PC games to your phone",
       "tintColor": "#4B3F72",
       "versions": [
+        {
+          "version": "8.3.1",
+          "date": "2027-01-01T00:59:44Z",
+          "size": 37005211,
+          "downloadURL": "https://github.com/RamazanKara/nightjar/releases/download/v8.3.1/nightjar-ios-8.3.1-arm64.ipa",
+          "localizedDescription": "Your first game in three steps, your own Steam controller layout for each game, and a PC you set up again is back with one press. Nightjar 8.3.1 has a small number and a lot inside, for phones, TVs, computers and everything from Apple.\n\n- Playing in three steps. The first page shows what your PC needs, pairing says where the PIN goes, and when no picture comes, you read why.\n- Pair again. A PC that was set up again comes back with one press and a new PIN, and keeps its settings.\n- Your Steam controller layouts can follow the game you stream, on a Steam Deck and on computers.\n- Your wheel on...",
+          "minOSVersion": "16.0"
+        },
         {
           "version": "8.3.0",
           "date": "2026-12-30T23:51:44Z",
