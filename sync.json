@@ -127,6 +127,13 @@
    "bundleIdentifier": "io.github.ramazankara.nightjar.ios",
    "name": "Nightjar",
    "repo": "RamazanKara/nightjar"
+  },
+  {
+   "assetContains": "superdream",
+   "bundleIdentifier": "ai.dreamslate.superdream",
+   "includePrereleases": true,
+   "name": "Superdream",
+   "repo": "achimala/superdream"
   }
  ]
 }
