@@ -744,6 +744,25 @@
           "minOSVersion": "16.0"
         }
       ]
+    },
+    {
+      "bundleIdentifier": "ai.dreamslate.superdream",
+      "developerName": "achimala",
+      "iconURL": "https://raw.githubusercontent.com/panhead2016/PanApps/main/icons/superdream.png",
+      "localizedDescription": "An iOS emulator that gives classic games modern graphics, starting with Pokémon Emerald: your own ROM runs the game, and you can switch between the original screen and a 3D world with animated battles and touch menus. The public graphics pack downloads automatically inside the app, and personal Pokémon models can be imported as GLB files. Requires iOS 18 or later. The IPA links straight to the official achimala/superdream GitHub release, and this repo tracks new releases automatically.",
+      "name": "superdream",
+      "subtitle": "Classic games, modern graphics",
+      "tintColor": "#6C5CE7",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "date": "2027-01-02T01:11:31Z",
+          "size": 41492621,
+          "downloadURL": "https://github.com/achimala/superdream/releases/download/app-v0.1.0-beta.1/superdream-0.1.0-beta.1.ipa",
+          "localizedDescription": "<!-- min-ios=18.0 -->\nInstall superdream on iPhone from Windows or Mac. You need iOS 18 or later, a USB data cable and a free Apple Account. No jailbreak required.\n\n[Open the illustrated install guide](https://superdream.app/install)\n\nDownload superdream-0.1.0-beta.1.ipa below and drag it into Sideloadly on your computer. Refresh the signature every seven days with a free account. Games are separate. Tap Choose game to import your own unzipped ROM.\n\nUpdating? Export your in-game saves first. Keep the app installed and reuse the same Apple Account and bundle identifier. Install the final 0.1.0...",
+          "minOSVersion": "18.0"
+        }
+      ]
     }
   ],
   "description": "Personal repo for FlareStore. Apps I keep for myself, no more downloading and unzipping on the phone.",
